@@ -135,6 +135,7 @@ fun SettingsScreen(
                 LanguageRow()
             }
             if (ready(2)) ConnectionSection()
+            if (ready(2)) ShizukuSection()
             if (SHOW_RECOMMENDED_APPS && ready(6)) AppsSection(onOpenRecommendedApps)
             if (ready(8)) SettingsSection(stringResource(R.string.settings_updates)) { UpdateRow() }
             if (ready(9)) CertificateSection()
