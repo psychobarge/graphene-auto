@@ -753,6 +753,8 @@
     <string name="web_search">Search or type an address</string>
     <string name="web_forward">Forward</string>
     <string name="web_reload">Reload</string>
+    <string name="launcher_phone_apps">Phone apps</string>
+    <string name="native_app_failed">This app couldn\'t open on the car screen. Check that Shizuku is running, then try again.</string>
     <string name="shizuku_set_up">Set up with Shizuku</string>
     <string name="shizuku_working">Setting up…</string>
     <string name="shizuku_done">Set up through Shizuku. Nothing more to do here.</string>
