@@ -54,7 +54,7 @@ import kotlinx.coroutines.delay
  */
 
 /** How long a new message stays up on its own. */
-private const val POPUP_MS = 5_000L
+private const val POPUP_MS = 10_000L
 
 /** When [this] popup goes away on its own. */
 private fun CarNotification.until() = shownAt + POPUP_MS
@@ -72,6 +72,7 @@ internal fun PopupTimer() {
     LaunchedEffect(n.id, n.shownAt, busy) {
         if (busy) return@LaunchedEffect
         delay((n.until() - SystemClock.uptimeMillis()).coerceAtLeast(0L))
+        app.seb3thehacker.gearslip.GearslipLog.i("notify: ${n.packageName} popup timed out")
         CarNotifications.dismissPopup(n.id)
     }
 }
@@ -100,6 +101,13 @@ fun NotificationPopup(showNew: Boolean, modifier: Modifier = Modifier) {
     if (voice.phase != VoiceReply.Phase.IDLE && target != null) {
         PopupCard(voice.until, voice.span, modifier, held = voice.held) { VoiceReplyBody(voice, target) }
         return
+    }
+    // Once per message (id/shownAt), not per recomposition.
+    LaunchedEffect(popup?.id, popup?.shownAt) {
+        val p = popup ?: return@LaunchedEffect
+        app.seb3thehacker.gearslip.GearslipLog.i(
+            if (showNew) "notify: ${p.packageName} popup shown" else "notify: ${p.packageName} popup held back - this screen lists it already",
+        )
     }
     val n = popup?.takeIf { showNew } ?: return
     PopupCard(n.until(), POPUP_MS, modifier) {

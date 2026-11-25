@@ -92,6 +92,7 @@ object CarNotifications {
         }
         val echo = notification.key == lastReplyKey &&
             System.currentTimeMillis() - lastReplyAt < ECHO_WINDOW_MS
+        if (echo) GearslipLog.i("notify: ${notification.packageName} re-posted our reply - no popup")
         if (quiet || echo) return
         val now = android.os.SystemClock.uptimeMillis()
         _popup.update { shown ->

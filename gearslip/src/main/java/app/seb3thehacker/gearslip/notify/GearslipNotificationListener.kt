@@ -5,6 +5,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.toBitmap
+import app.seb3thehacker.gearslip.GearslipLog
 
 /**
  * Feeds the phone's notifications to the car.
@@ -64,6 +65,9 @@ class GearslipNotificationListener : NotificationListenerService() {
             ChatLine(sender, body, m.timestamp)
         }
 
+        val alert = alerts(sbn, style != null)
+        // App name only: titles and texts are private messages.
+        if (!quiet) GearslipLog.i("notify: ${sbn.packageName} posted (${if (alert) "worth a popup" else "list only"}, conversation=${style != null}, reply=${replyOf(n) != null})")
         CarNotifications.post(
             CarNotification(
                 key = sbn.key,
@@ -79,7 +83,7 @@ class GearslipNotificationListener : NotificationListenerService() {
                 isGroup = style?.isGroupConversation == true,
                 markRead = markReadOf(n),
             ),
-            quiet || !alerts(sbn, style != null),
+            quiet || !alert,
         )
     }
 
