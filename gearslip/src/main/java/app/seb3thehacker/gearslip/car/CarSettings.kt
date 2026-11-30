@@ -563,7 +563,13 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         pinnedFlow.value -= hiddenAppsFlow.value
         contactTilesFlow.value = ContactTile.decode(AppSettings.getString(app, KEY_CONTACT_TILES, ""))
         experimentalFeaturesFlow.value = AppSettings.getString(app, KEY_EXPERIMENTAL_FEATURES, "false") == "true"
-        systemSpeechFlow.value = AppSettings.getString(app, KEY_SYSTEM_SPEECH, "false") == "true"
+        // Unset: on when the phone recognizes speech on the phone itself, so nothing leaves it and
+        // Graphene Auto's own models (about 270 MB in memory) never load. Otherwise Graphene Auto's models.
+        systemSpeechFlow.value = when (AppSettings.getString(app, KEY_SYSTEM_SPEECH, "")) {
+            "true" -> true
+            "false" -> false
+            else -> runCatching { android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(app) }.getOrDefault(false)
+        }
         carSensorsFlow.value = AppSettings.getString(app, KEY_CAR_SENSORS, "false") == "true"
         adaptiveVideoFlow.value = AppSettings.getString(app, KEY_ADAPTIVE_VIDEO, "false") == "true"
         clusterVideoFlow.value = AppSettings.getString(app, KEY_CLUSTER_VIDEO, "false") == "true"
