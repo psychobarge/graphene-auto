@@ -136,7 +136,7 @@ private fun granted(context: Context, permissions: Array<String>): Boolean =
 
 /** Whether Graphene Auto already holds the hidden `PROJECT_MEDIA` app-op an adb command grants -
  * checked the same way the platform checks it, since there is no public permission for it. */
-private fun hasProjectMediaOp(context: Context): Boolean {
+internal fun hasProjectMediaOp(context: Context): Boolean {
     val ops = context.getSystemService(AppOpsManager::class.java) ?: return false
     val mode = runCatching {
         ops.unsafeCheckOpNoThrow("android:project_media", android.os.Process.myUid(), context.packageName)
@@ -144,13 +144,13 @@ private fun hasProjectMediaOp(context: Context): Boolean {
     return mode == AppOpsManager.MODE_ALLOWED
 }
 
-private fun hasCallScreeningRole(context: Context): Boolean {
+internal fun hasCallScreeningRole(context: Context): Boolean {
     val roleManager = context.getSystemService(RoleManager::class.java) ?: return false
     return runCatching { roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING) }.getOrDefault(false)
 }
 
 /** Whether the driver has already granted Graphene Auto's [GearslipNotificationListener] access. */
-private fun hasNotificationAccess(context: Context): Boolean {
+internal fun hasNotificationAccess(context: Context): Boolean {
     val manager = context.getSystemService(NotificationManager::class.java) ?: return false
     val component = ComponentName(context, GearslipNotificationListener::class.java)
     return runCatching { manager.isNotificationListenerAccessGranted(component) }.getOrDefault(false)
@@ -367,7 +367,7 @@ private fun pages(context: Context, onRequestCallScreening: () -> Unit): List<Gu
  */
 /** How the voice download is going: a bar while it runs, a line once it's done or failed. */
 @Composable
-private fun VoiceDownloadStatus() {
+internal fun VoiceDownloadStatus() {
     val context = LocalContext.current
     val progress by SpeechModels.progress.collectAsState()
     val states = SpeechModels.RECOMMENDED.map { SpeechModels.state(it).collectAsState().value }
@@ -385,7 +385,7 @@ private fun VoiceDownloadStatus() {
 }
 
 @Composable
-private fun AudioChoice() {
+internal fun AudioChoice() {
     val usb by CarSettings.pipeAudio.collectAsState()
     val shizukuAudio by CarSettings.shizukuAudio.collectAsState()
     val route = CarSettings.audioRoute(usb, shizukuAudio)
