@@ -191,7 +191,7 @@ private fun AppRow(name: String, packageName: String, about: String?, onPage: ()
                 }
             }
         }
-        if (onGitHub != null) OutlinedButton(onClick = onGitHub) { Text("GitHub") }
+        if (onGitHub != null) OutlinedButton(onClick = onGitHub) { Text(stringResource(R.string.github)) }
     }
 }
 

@@ -1159,4 +1159,16 @@
         <item quantity="one">%1$d step left before your first drive.</item>
         <item quantity="other">%1$d steps left before your first drive.</item>
     </plurals>
+    <string name="preview_is_home">Graphene Auto is this device\'s home screen, so the car UI is already showing there.</string>
+    <string name="preview_leave">Leave the car preview</string>
+    <string name="logs_title">Live logs</string>
+    <string name="share">Share</string>
+    <string name="logs_earlier">Earlier</string>
+    <string name="clear">Clear</string>
+    <string name="logs_jump">Jump to latest</string>
+    <string name="logs_earlier_title">Earlier logs</string>
+    <string name="loading">Loading…</string>
+    <string name="logs_none">No earlier logs yet. Each time Graphene Auto starts, it begins a new one.</string>
+    <string name="github">GitHub</string>
+    <string name="guide_navigate">Navigate</string>
 </resources>
