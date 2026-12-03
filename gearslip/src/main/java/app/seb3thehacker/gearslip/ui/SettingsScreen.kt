@@ -83,70 +83,47 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.withContext
 
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Graphene Auto's own settings, as a card on Home beside the car's groups: What's new, language and
+ * updates sit in it, and the bigger pieces open a group screen of their own.
+ */
 @Composable
-fun SettingsScreen(
-    onBack: () -> Unit,
-    onOpenRecommendedApps: () -> Unit,
-    onReplayTutorial: () -> Unit,
-) {
-    val scroll = rememberScrollState()
-    // Built a section per frame after the first two, so the screen shows at once instead of
-    // freezing while all of it composes; once built, it scrolls without composing anything new.
-    var built by remember { mutableIntStateOf(2) }
-    LaunchedEffect(Unit) {
-        while (built < SECTIONS) {
-            withFrameNanos { }
-            built++
-        }
-    }
-    fun ready(n: Int) = built > n
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.home_general)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
-                },
+internal fun HomeAppSettings(onOpen: (CarGroup) -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.home_app),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(start = 4.dp),
+        )
+        SettingsCard {
+            SettingsRow(
+                stringResource(R.string.settings_whats_new),
+                Modifier.clickable { GearslipLinks.open(context, GearslipLinks.RELEASE_NOTES) },
+                subtitle = stringResource(R.string.settings_whats_new_sub, BuildConfig.VERSION_NAME),
+                icon = Icons.Filled.Star,
+                trailing = { Arrow() },
             )
-        },
-    ) { padding ->
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 24.dp)
-                .verticalScroll(scroll),
-            verticalArrangement = Arrangement.spacedBy(24.dp),
-        ) {
-            Spacer(Modifier.height(0.dp))
-            SettingsSection {
-                val context = LocalContext.current
+            LanguageRow()
+            SettingsDivider()
+            UpdateRow()
+            listOf(
+                CarGroup.PERMISSIONS to Icons.Filled.Lock,
+                CarGroup.ABOUT to Icons.Filled.Info,
+            ).forEach { (group, icon) ->
+                SettingsDivider()
                 SettingsRow(
-                    stringResource(R.string.settings_whats_new),
-                    Modifier.clickable { GearslipLinks.open(context, GearslipLinks.RELEASE_NOTES) },
-                    subtitle = stringResource(R.string.settings_whats_new_sub, BuildConfig.VERSION_NAME),
-                    icon = Icons.Filled.Star,
+                    stringResource(group.title),
+                    Modifier.clickable { onOpen(group) },
+                    icon = icon,
                     trailing = { Arrow() },
                 )
-                LanguageRow()
             }
-            if (ready(2)) ShizukuSection()
-            if (SHOW_RECOMMENDED_APPS && ready(6)) AppsSection(onOpenRecommendedApps)
-            if (ready(8)) SettingsSection(stringResource(R.string.settings_updates)) { UpdateRow() }
-            if (ready(9)) CertificateSection()
-            if (ready(10)) AboutSection(onReplayTutorial)
-            if (BuildConfig.DEBUG && ready(11)) DebugSection()
-            Spacer(Modifier.height(16.dp))
         }
     }
 }
-
-/** How many sections Settings builds one frame at a time; see [ready]. */
-private const val SECTIONS = 12
 
 @Composable
 private fun Arrow() = Icon(
@@ -160,7 +137,7 @@ private fun Arrow() = Icon(
  * Graphene Auto declares; this opens that page, which few people find on their own (issue #51).
  */
 @Composable
-private fun LanguageRow() {
+internal fun LanguageRow() {
     if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) return
     val context = LocalContext.current
     // A new choice arrives as a configuration change, since the manifest keeps the activity.
@@ -186,8 +163,8 @@ private fun LanguageRow() {
 
 /** The setup guide replay, and where Graphene Auto lives outside the app. */
 @Composable
-private fun AboutSection(onReplayTutorial: () -> Unit) {
-    SettingsSection(stringResource(R.string.settings_about)) {
+internal fun AboutSection(onReplayTutorial: () -> Unit) {
+    SettingsSection(null) {
         SettingsRow(
             stringResource(R.string.settings_replay),
             Modifier.clickable(onClick = onReplayTutorial),
@@ -356,7 +333,7 @@ internal fun AddressDialog(initial: String, onDismiss: () -> Unit, onSave: (Stri
 
 /** Tools for testing a debug build; release builds never show this section. */
 @Composable
-private fun DebugSection() {
+internal fun DebugSection() {
     val context = LocalContext.current
     SettingsSection("Debug build") {
         SettingsRow(
@@ -390,19 +367,7 @@ private fun DebugSection() {
 }
 
 @Composable
-private fun AppsSection(onOpenRecommendedApps: () -> Unit) {
-    SettingsSection(stringResource(R.string.settings_apps)) {
-        SettingsRow(
-            stringResource(R.string.recommended_title),
-            Modifier.clickable(onClick = onOpenRecommendedApps),
-            icon = Icons.Filled.Star,
-            trailing = { Arrow() },
-        )
-    }
-}
-
-@Composable
-private fun CertificateSection() {
+internal fun CertificateSection() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
