@@ -361,9 +361,26 @@ class GearslipActivity : ComponentActivity(), Projection {
             SessionStatus.failed("Accessory missing", "The system reported a USB attach but did not include the accessory.")
             return
         }
+        // Any app can send this activity an attach intent naming an accessory it made up, which
+        // would end the session that's running: only the accessory that's plugged in counts.
+        if (!pluggedIn(accessory)) {
+            GearslipLog.w("attach intent named an accessory that isn't plugged in - ignored")
+            return
+        }
         GearslipLog.i("accessory attached by the system - permission is implicit on this path")
         stepAsideOnVideo = !shownOnPhone
         start(accessory)
+    }
+
+    /**
+     * [accessory] is the one plugged in, compared by what it says it is: [UsbAccessory.equals]
+     * also reads the serial number, which Android only gives an app it has given the accessory.
+     */
+    private fun pluggedIn(accessory: UsbAccessory): Boolean {
+        val attached = getSystemService(UsbManager::class.java).accessoryList?.firstOrNull() ?: return false
+        return attached.manufacturer == accessory.manufacturer && attached.model == accessory.model &&
+            attached.version == accessory.version && attached.description == accessory.description &&
+            attached.uri == accessory.uri
     }
 
     /** A known car came up over Bluetooth: connect wirelessly, unless USB or another try is already on it. */
@@ -410,7 +427,18 @@ class GearslipActivity : ComponentActivity(), Projection {
         describe(accessory)
 
         val manager = getSystemService(UsbManager::class.java)
-        val pfd = manager.openAccessory(accessory)
+        val pfd = try {
+            manager.openAccessory(accessory)
+        } catch (e: SecurityException) {
+            GearslipLog.e("openAccessory refused - Android hasn't given Graphene Auto the car's USB connection", e)
+            SessionStatus.failed("USB permission missing", "Android didn't let Graphene Auto open the car's USB connection. Unplug the cable and plug it in again.")
+            return
+        } catch (e: IllegalArgumentException) {
+            // AOSP's answer for an accessory that isn't the one plugged in, or one already gone.
+            GearslipLog.e("openAccessory refused - that accessory isn't plugged in", e)
+            SessionStatus.failed("Accessory unavailable", "Graphene Auto couldn't open the car's USB connection. Unplug the cable and plug it in again.")
+            return
+        }
         if (pfd == null) {
             GearslipLog.e("openAccessory returned null - the session was claimed by someone else")
             SessionStatus.failed("Accessory unavailable", "Another app claimed the USB accessory before Graphene Auto could open it.")
