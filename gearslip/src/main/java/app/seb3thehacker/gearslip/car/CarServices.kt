@@ -1,6 +1,8 @@
 package app.seb3thehacker.gearslip.car
 
 import android.content.ComponentName
+import app.seb3thehacker.gearslip.GearslipLog
+import app.seb3thehacker.gearslip.update.UpdateChecker
 import android.content.Context
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
@@ -235,7 +237,13 @@ object CarServices {
             } else {
                 val last = CarSettings.lastMedia.value
                 val app = last?.let { id -> catalog.firstOrNull { it.component == ComponentName.unflattenFromString(id) } }
-                if (app != null) openMedia(app, autoplay = CarSettings.autoplay.value)
+                // Only with a car on the other end: opening Graphene Auto on the phone after
+                // unplugging used to start the music again, silently, until the battery ran down.
+                val inCar = UpdateChecker.carConnected
+                if (app != null && CarSettings.autoplay.value && !inCar) {
+                    GearslipLog.i("media: no car connected - not autoplaying ${app.label}")
+                }
+                if (app != null) openMedia(app, autoplay = CarSettings.autoplay.value && inCar)
             }
         }
     }
