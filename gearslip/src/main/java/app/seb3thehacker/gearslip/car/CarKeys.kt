@@ -147,10 +147,15 @@ object CarKeys {
         if (CarCalls.state.value is CallUiState.Ringing) CarCalls.answer(context) else screen(ScreenKey.PHONE)
     }
 
+    /**
+     * Turns down a ringing call, or hangs up the one going on, the same way the hang-up button
+     * on the car's call card does (issue #104: a Honda's steering wheel button did nothing in a call).
+     */
     private fun endCall() = main.post {
         val context = appContext ?: return@post
-        if (CarCalls.state.value is CallUiState.Ringing) CarCalls.decline(context)
-        else GearslipLog.i("keys: end call pressed with no ringing call; hanging up needs the dialer")
+        if (CarCalls.state.value is CallUiState.Ringing) return@post CarCalls.decline(context)
+        GearslipLog.i("keys: end call pressed - hanging up")
+        CarCalls.end(context)
     }
 
     private fun screen(key: ScreenKey) { _screenKeys.tryEmit(key) }
