@@ -118,7 +118,6 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private const val KEY_AI_SERVER_MODEL = "ai_server_model"
     private const val KEY_AI_SERVER_KEY = "ai_server_key"
     private const val KEY_SHIZUKU_AUDIO = "car_shizuku_audio"
-    private const val KEY_APP_COMMANDS = "car_app_commands"
     private const val KEY_WHATS_NEW = "car_whats_new_after_updates"
     private const val KEY_WHATS_NEW_SEEN = "car_whats_new_seen_code"
 
@@ -252,16 +251,6 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         AppSettings.putString(app, KEY_AI_SERVER, server.url.trim())
         AppSettings.putString(app, KEY_AI_SERVER_MODEL, server.model.trim())
         AppSettings.putString(app, KEY_AI_SERVER_KEY, server.key.trim())
-    }
-
-    private val appCommandsFlow = MutableStateFlow(false)
-
-    /** Other apps may send the assistant commands (see [AssistantLink]). Off until the driver allows it. */
-    val appCommands: StateFlow<Boolean> = appCommandsFlow
-
-    fun setAppCommands(on: Boolean) {
-        appCommandsFlow.value = on
-        AppSettings.putString(app, KEY_APP_COMMANDS, on.toString())
     }
 
     private val shizukuAudioFlow = MutableStateFlow(false)
@@ -594,7 +583,6 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
             AppSettings.getString(app, KEY_AI_SERVER_KEY, ""),
         )
         shizukuAudioFlow.value = AppSettings.getString(app, KEY_SHIZUKU_AUDIO, "false") == "true"
-        appCommandsFlow.value = AppSettings.getString(app, KEY_APP_COMMANDS, "false") == "true"
         whatsNewFlow.value = AppSettings.getString(app, KEY_WHATS_NEW, "true") == "true"
         whatsNewSeenFlow.value = AppSettings.getString(app, KEY_WHATS_NEW_SEEN, "0").toIntOrNull() ?: 0
     }

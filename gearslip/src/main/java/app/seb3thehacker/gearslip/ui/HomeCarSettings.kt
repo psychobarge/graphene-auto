@@ -402,7 +402,6 @@ private fun GroupRows(group: CarGroup) {
     val touchScale by CarSettings.touchScale.collectAsState()
     val speechServer by CarSettings.speechServer.collectAsState()
     val aiServer by CarSettings.aiServer.collectAsState()
-    val appCommands by CarSettings.appCommands.collectAsState()
     val shizukuAudio by CarSettings.shizukuAudio.collectAsState()
     val shizuku by app.seb3thehacker.gearslip.shizuku.ShizukuSetup.state.collectAsState()
 
@@ -486,11 +485,9 @@ private fun GroupRows(group: CarGroup) {
                 note = stringResource(R.string.car_phone_speech_note),
             )
             SettingsDivider()
-            ServerRow(stringResource(R.string.car_speech_server), stringResource(R.string.car_speech_server_note), stringResource(R.string.speech_server_hint), "http://192.168.1.20:8080", speechServer, CarSettings::setSpeechServer)
+            ServerRow(stringResource(R.string.car_speech_server), stringResource(R.string.car_speech_server_note), stringResource(R.string.speech_server_hint), "https://192.168.1.20:8080", speechServer, CarSettings::setSpeechServer)
             SettingsDivider()
-            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "http://192.168.1.20:11434", aiServer, CarSettings::setAiServer)
-            SettingsDivider()
-            Toggle(stringResource(R.string.car_app_commands), appCommands, CarSettings::setAppCommands, note = stringResource(R.string.car_app_commands_note))
+            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "https://192.168.1.20:11434", aiServer, CarSettings::setAiServer)
             if (shizuku != app.seb3thehacker.gearslip.shizuku.ShizukuSetup.State.MISSING) {
                 SettingsDivider()
                 Toggle(stringResource(R.string.car_shizuku_audio), shizukuAudio, CarSettings::setShizukuAudio, note = stringResource(R.string.car_shizuku_audio_note))

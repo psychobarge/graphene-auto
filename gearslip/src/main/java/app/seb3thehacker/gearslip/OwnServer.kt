@@ -24,12 +24,12 @@ object OwnServer {
 
     /**
      * Where to send a call: the address as typed when it already names a path for it (whisper.cpp's
-     * server answers on /inference, say), otherwise [path] under it. "http://" is added when the
+     * server answers on /inference, say), otherwise [path] under it. "https://" is added when the
      * driver left it off.
      */
     fun endpoint(address: String, path: String, alreadyThere: List<String>): URL {
         var base = address.trim().trimEnd('/')
-        if (!base.startsWith("http://") && !base.startsWith("https://")) base = "http://$base"
+        if (!base.startsWith("http://") && !base.startsWith("https://")) base = "https://$base"
         if (alreadyThere.any { base.endsWith(it) }) return URL(base)
         // "http://host:8080/v1" and "http://host:8080" both mean the same server.
         val tail = if (base.endsWith("/v1")) path.removePrefix("/v1") else path

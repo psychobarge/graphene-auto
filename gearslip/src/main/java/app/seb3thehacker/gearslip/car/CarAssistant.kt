@@ -55,20 +55,6 @@ object CarAssistant {
     /** How many car screens are acting on [pendingCommand]: none means no car to do anything on. */
     @Volatile var carScreens = 0
 
-    /**
-     * A command another app sent ([AssistantLink]), run as if the driver had said it, answer and
-     * all. False when there's no car screen up to act on it.
-     */
-    fun runCommand(text: String): Boolean {
-        if (carScreens <= 0 || text.isBlank()) return false
-        mainHandler.post {
-            tts?.stop()
-            _state.value = State(Phase.THINKING, heard = text.trim(), ready = true)
-            _pendingCommand.value = Pending(text.trim(), fromApp = true)
-        }
-        return true
-    }
-
     private var appContext: Context? = null
     private var recognizer: SpeechRecognizer? = null
     private var tts: TextToSpeech? = null

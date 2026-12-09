@@ -7,9 +7,9 @@ import org.junit.Test
 class OwnServerTest {
     private val speech = listOf("/transcriptions", "/inference")
 
-    @Test fun `a bare address gets the call's path and http`() {
+    @Test fun `a bare address gets the call's path and https`() {
         assertEquals(
-            "http://192.168.1.20:8080/v1/audio/transcriptions",
+            "https://192.168.1.20:8080/v1/audio/transcriptions",
             OwnServer.endpoint("192.168.1.20:8080/", "/v1/audio/transcriptions", speech).toString(),
         )
     }

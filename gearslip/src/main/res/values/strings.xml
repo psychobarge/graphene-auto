@@ -256,10 +256,8 @@
     <string name="server_model">Model (optional)</string>
     <string name="server_key">API key (optional)</string>
     <string name="server_clear">Turn off</string>
-    <string name="speech_server_hint">Graphene Auto sends each phrase as a WAV file to the address\'s /v1/audio/transcriptions, the call most speech servers answer.</string>
-    <string name="ai_server_hint">Graphene Auto sends only what you said, to the address\'s /v1/chat/completions. Ollama answers it on port 11434.</string>
-    <string name="car_app_commands">Commands from other apps</string>
-    <string name="car_app_commands_note">Lets another assistant or Tasker tell Graphene Auto what to do, with a gearslip://command?text= link or a broadcast. Never phone calls.</string>
+    <string name="speech_server_hint">Graphene Auto sends each phrase as a WAV file to the address\'s /v1/audio/transcriptions, the call most speech servers answer. Only https addresses work.</string>
+    <string name="ai_server_hint">Graphene Auto sends only what you said, to the address\'s /v1/chat/completions. Ollama answers it on port 11434. Only https addresses work.</string>
     <string name="app_commands_off">Turn on Commands from other apps in Graphene Auto\'s settings first.</string>
     <string name="app_commands_no_car">Graphene Auto isn\'t connected to a car.</string>
     <string name="app_commands_empty">That command was empty.</string>
