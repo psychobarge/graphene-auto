@@ -3,6 +3,54 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
+## Unreleased
+
+Brings in Gearslip 0.5.2-alpha, commit by commit. Left out: Gearslip's usage notes, donations
+and its own branding (the 0.5 intro, Works with badges, Gearslip apps), commands from other apps,
+your own speech and AI servers, and plain http in the browser. Gearslip's favourite contacts wait
+for a decision, since they overlap our contact tiles.
+
+### Added
+- From Gearslip: optional Shizuku support. It does the two one-time adb steps from the phone,
+  records music without the screen sharing prompt, sends the map app's own voice to the car's
+  directions channel, and opens any phone app on the car screen.
+- From Gearslip: a Video quality setting (Light, Standard, High), lower bitrates, and a bitrate
+  that drops while the phone is hot.
+- From Gearslip: cable and wireless can each be switched off, and either can go first.
+- From Gearslip: turn cues (an edge glow and a chime on the turn's side, off by default), a
+  smaller turn card with bolder arrows, and the cluster's turn card on by default.
+- From Gearslip: the Apps page can show a photo for day and night, and the weather is drawn live
+  with animated icons.
+- From Gearslip: a media app's own actions on its songs, such as Play next, can be run from the
+  car.
+
+### Changed
+- From Gearslip: Setup is four pages with a step count, Back and Skip. Settings are rows on Home,
+  with an App card for language, updates, permissions and about. Graphene Auto keeps its own
+  header and card style.
+- From Gearslip: car audio is one choice of three (Bluetooth, through Graphene Auto, or through
+  Graphene Auto with Shizuku), saved for each car.
+- Updates no longer install by themselves unless turned on, and automatic installs wait three
+  days after a release.
+- Translations of the strings taken from Gearslip come from its 0.5.2 release.
+
+### Fixed
+- Security, from Gearslip: only Graphene Auto holds the car template host permission; a fake USB
+  attach is ignored; car apps get the GPS only with the location permission; an update must come
+  from Graphene Auto's GitHub releases, match GitHub's checksum and carry the installed app's
+  signature; logs name only a page's site, not its address.
+- From Gearslip: music no longer cuts out on cars that ack in bulk or slowly, stops streaming after
+  5 s of silence, pauses when a wireless car leaves, and the phone is no longer left muted after a
+  crash.
+- From Gearslip: wireless starts in seconds on cars that hang up an early call, and reconnects if
+  Android ends the app mid-drive. A cable connection ends with a goodbye, and a car stuck in an
+  earlier session is told it's over.
+- From Gearslip: the newest frame always goes to the car, so taps and the map don't lag, and the
+  car's screen is drawn at the stream's frame rate instead of the phone's 120.
+- From Gearslip: fixes for specific cars (Mazda, Peugeot, Sony, Ford Transit, Citroën, Subaru,
+  Open Headunit), stretched or asymmetric screens, and the Samsung S25 USB crash.
+- From Gearslip: the steering wheel's hang-up button ends a call in progress.
+
 ## 0.3.1-alpha (2026-12-09)
 
 Still on Gearslip 0.4.0-alpha.
