@@ -172,7 +172,7 @@ fun CarUi() {
         try {
             CarAssistant.pendingCommand.collect { pending ->
                 if (pending != null) {
-                    val reply = AssistantCommands.handle(appContext, navigator, frameForAssistant, pending.text, pending.fromApp)
+                    val reply = AssistantCommands.handle(appContext, navigator, frameForAssistant, pending.text)
                     CarAssistant.reply(reply)
                 }
             }

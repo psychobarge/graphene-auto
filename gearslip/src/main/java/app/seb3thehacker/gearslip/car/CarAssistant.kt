@@ -45,8 +45,8 @@ object CarAssistant {
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state
 
-    /** A command to act on; [fromApp] when another app sent it rather than the driver saying it. */
-    data class Pending(val text: String, val fromApp: Boolean = false)
+    /** A command the driver said, to act on. */
+    data class Pending(val text: String)
 
     /** Set once a recognition result comes in; [reply] clears it once handled. */
     private val _pendingCommand = MutableStateFlow<Pending?>(null)

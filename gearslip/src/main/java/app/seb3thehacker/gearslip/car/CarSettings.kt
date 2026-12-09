@@ -116,12 +116,6 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private const val KEY_PREVIEW_CUSTOM = "preview_custom_size"
     private const val KEY_VIDEO_QUALITY = "car_video_quality"
     private const val KEY_TOUCH_SCALE = "car_touch_scale"
-    private const val KEY_SPEECH_SERVER = "speech_server_url"
-    private const val KEY_SPEECH_SERVER_MODEL = "speech_server_model"
-    private const val KEY_SPEECH_SERVER_KEY = "speech_server_key"
-    private const val KEY_AI_SERVER = "ai_server_url"
-    private const val KEY_AI_SERVER_MODEL = "ai_server_model"
-    private const val KEY_AI_SERVER_KEY = "ai_server_key"
     private const val KEY_SHIZUKU_AUDIO = "car_shizuku_audio"
     private const val KEY_WHATS_NEW = "car_whats_new_after_updates"
     private const val KEY_WHATS_NEW_SEEN = "car_whats_new_seen_code"
@@ -226,40 +220,6 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     fun setTouchScale(scale: TouchScale) {
         touchScaleFlow.value = scale
         AppSettings.putString(app, KEY_TOUCH_SCALE, scale.name)
-    }
-
-    /**
-     * A speech-to-text server the driver runs themselves (whisper.cpp, faster-whisper, LocalAI and
-     * the like all answer OpenAI's transcription call). Set, it replaces the on-device models, so
-     * the phone loads none of them. Empty means off.
-     */
-    data class Server(val url: String, val model: String, val key: String) {
-        val on: Boolean get() = url.isNotBlank()
-    }
-
-    private val speechServerFlow = MutableStateFlow(Server("", "", ""))
-    private val aiServerFlow = MutableStateFlow(Server("", "", ""))
-    val speechServer: StateFlow<Server> = speechServerFlow
-
-    /**
-     * A chat model the driver runs themselves (Ollama, llama.cpp, LocalAI, or any OpenAI-style
-     * server). Asked only when a command isn't one Graphene Auto knows: it may answer, or turn what
-     * was said into a command. Empty means off.
-     */
-    val aiServer: StateFlow<Server> = aiServerFlow
-
-    fun setSpeechServer(server: Server) {
-        speechServerFlow.value = server
-        AppSettings.putString(app, KEY_SPEECH_SERVER, server.url.trim())
-        AppSettings.putString(app, KEY_SPEECH_SERVER_MODEL, server.model.trim())
-        AppSettings.putString(app, KEY_SPEECH_SERVER_KEY, server.key.trim())
-    }
-
-    fun setAiServer(server: Server) {
-        aiServerFlow.value = server
-        AppSettings.putString(app, KEY_AI_SERVER, server.url.trim())
-        AppSettings.putString(app, KEY_AI_SERVER_MODEL, server.model.trim())
-        AppSettings.putString(app, KEY_AI_SERVER_KEY, server.key.trim())
     }
 
     private val shizukuAudioFlow = MutableStateFlow(false)
@@ -653,16 +613,6 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         touchScaleFlow.value = runCatching {
             TouchScale.valueOf(AppSettings.getString(app, KEY_TOUCH_SCALE, TouchScale.AUTO.name))
         }.getOrDefault(TouchScale.AUTO)
-        speechServerFlow.value = Server(
-            AppSettings.getString(app, KEY_SPEECH_SERVER, ""),
-            AppSettings.getString(app, KEY_SPEECH_SERVER_MODEL, ""),
-            AppSettings.getString(app, KEY_SPEECH_SERVER_KEY, ""),
-        )
-        aiServerFlow.value = Server(
-            AppSettings.getString(app, KEY_AI_SERVER, ""),
-            AppSettings.getString(app, KEY_AI_SERVER_MODEL, ""),
-            AppSettings.getString(app, KEY_AI_SERVER_KEY, ""),
-        )
         shizukuAudioFlow.value = AppSettings.getString(app, KEY_SHIZUKU_AUDIO, "false") == "true"
         whatsNewFlow.value = AppSettings.getString(app, KEY_WHATS_NEW, "true") == "true"
         whatsNewSeenFlow.value = AppSettings.getString(app, KEY_WHATS_NEW_SEEN, "0").toIntOrNull() ?: 0

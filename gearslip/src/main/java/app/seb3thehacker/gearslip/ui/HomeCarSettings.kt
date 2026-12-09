@@ -180,75 +180,6 @@ private fun touchChoices() = listOf(
     TouchScale.SCALED to stringResource(R.string.choice_touch_scaled),
 )
 
-/** A server the driver runs: its address, or Off, with a dialog to change it. */
-@Composable
-private fun ServerRow(
-    title: String,
-    note: String,
-    hint: String,
-    example: String,
-    server: CarSettings.Server,
-    onSave: (CarSettings.Server) -> Unit,
-) {
-    var editing by remember { mutableStateOf(false) }
-    SettingsRow(
-        title,
-        Modifier.clickable { editing = true },
-        subtitle = note,
-        trailing = {
-            Text(
-                if (server.on) server.url.removePrefix("http://").removePrefix("https://") else stringResource(R.string.server_off),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
-            )
-        },
-    )
-    if (!editing) return
-    var url by remember { mutableStateOf(server.url) }
-    var model by remember { mutableStateOf(server.model) }
-    var key by remember { mutableStateOf(server.key) }
-    AlertDialog(
-        onDismissRequest = { editing = false },
-        title = { Text(title) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(hint, style = MaterialTheme.typography.bodyMedium)
-                OutlinedTextField(
-                    url, { url = it.trim() },
-                    label = { Text(stringResource(R.string.server_address)) },
-                    placeholder = { Text(example) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                )
-                OutlinedTextField(model, { model = it }, label = { Text(stringResource(R.string.server_model)) }, singleLine = true)
-                OutlinedTextField(
-                    key, { key = it.trim() },
-                    label = { Text(stringResource(R.string.server_key)) },
-                    singleLine = true,
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                )
-            }
-        },
-        confirmButton = {
-            TextButton({
-                onSave(CarSettings.Server(url, model, key))
-                editing = false
-            }) { Text(stringResource(R.string.save)) }
-        },
-        dismissButton = {
-            Row {
-                if (server.on) TextButton({
-                    onSave(CarSettings.Server("", "", ""))
-                    editing = false
-                }) { Text(stringResource(R.string.server_clear)) }
-                TextButton({ editing = false }) { Text(stringResource(R.string.cancel)) }
-            }
-        },
-    )
-}
-
 @Composable
 private fun themeChoices() = listOf(AppTheme.PHONE to stringResource(R.string.choice_theme_phone), AppTheme.LIGHT to stringResource(R.string.choice_theme_light), AppTheme.DARK to stringResource(R.string.choice_theme_dark))
 @Composable
@@ -462,8 +393,6 @@ val appColors by CarSettings.appColors.collectAsState()
     val clusterVideo by CarSettings.clusterVideoEnabled.collectAsState()
     val videoQuality by CarSettings.videoQuality.collectAsState()
     val touchScale by CarSettings.touchScale.collectAsState()
-    val speechServer by CarSettings.speechServer.collectAsState()
-    val aiServer by CarSettings.aiServer.collectAsState()
 
     when (group) {
         CarGroup.APPS -> AppRows()
@@ -550,10 +479,6 @@ val appColors by CarSettings.appColors.collectAsState()
                 CarSettings::setSystemSpeech,
                 note = stringResource(R.string.car_phone_speech_note),
             )
-            SettingsDivider()
-            ServerRow(stringResource(R.string.car_speech_server), stringResource(R.string.car_speech_server_note), stringResource(R.string.speech_server_hint), "https://192.168.1.20:8080", speechServer, CarSettings::setSpeechServer)
-            SettingsDivider()
-            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "https://192.168.1.20:11434", aiServer, CarSettings::setAiServer)
         }
         CarGroup.PERMISSIONS, CarGroup.ABOUT -> Unit
         CarGroup.CONNECTION -> ConnectionRows()

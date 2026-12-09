@@ -890,15 +890,6 @@
     <string name="audio_shizuku">Por Graphene Auto con Shizuku</string>
     <string name="audio_shizuku_sub">Todas las apps llegan al coche, Spotify incluida, sin aviso en cada viaje. La voz de tu app de mapas también llega. La app gratuita Shizuku tiene que estar en marcha</string>
     <string name="audio_shizuku_missing">Instala la app gratuita Shizuku e iníciala primero. Hasta entonces, Graphene Auto pide compartir la pantalla como siempre.</string>
-    <string name="car_speech_server">Tu propio servidor de voz</string>
-    <string name="car_speech_server_note">Oye tu voz en un servidor que tú gestionas, como whisper.cpp o faster-whisper, así el teléfono no carga ningún modelo de voz.</string>
-    <string name="car_ai_server">Tu propio servidor de IA</string>
-    <string name="car_ai_server_note">Responde preguntas y averigua comandos que Graphene Auto no conoce, en un servidor que tú gestionas, como Ollama.</string>
-    <string name="server_off">Desactivado</string>
-    <string name="server_address">Dirección</string>
-    <string name="server_model">Modelo (opcional)</string>
-    <string name="server_key">Clave de API (opcional)</string>
-    <string name="server_clear">Desactivar</string>
     <string name="app_commands_off">Activa primero Comandos de otras apps en los ajustes de Graphene Auto.</string>
     <string name="app_commands_no_car">Graphene Auto no está conectado a un coche.</string>
     <string name="app_commands_empty">Ese comando estaba vacío.</string>
@@ -1012,7 +1003,6 @@
     <string name="perm_notifications">Notificaciones</string>
     <string name="perm_notifications_why">Te avisa de las actualizaciones y muestra la que mantiene en marcha un viaje.</string>
     <string name="perm_microphone">Micrófono</string>
-    <string name="perm_microphone_why">Oye lo que le pides al coche. El audio se queda en tu teléfono, salvo que configures tu propio servidor.</string>
     <string name="perm_calendar">Calendario</string>
     <string name="perm_calendar_why">Muestra tu próximo evento en el coche.</string>
     <string name="perm_phone">Teléfono</string>

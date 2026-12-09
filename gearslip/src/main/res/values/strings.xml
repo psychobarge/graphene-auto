@@ -258,17 +258,6 @@
     <string name="audio_shizuku">Through Graphene Auto with Shizuku</string>
     <string name="audio_shizuku_sub">Every app reaches the car, Spotify included, with no prompt each drive. Your map app\'s voice comes through too. The free Shizuku app has to be running</string>
     <string name="audio_shizuku_missing">Install the free Shizuku app and start it first. Until then, Graphene Auto asks to share the screen as usual.</string>
-    <string name="car_speech_server">Your own speech server</string>
-    <string name="car_speech_server_note">Hears your voice on a server you run, such as whisper.cpp or faster-whisper, so the phone loads no speech model.</string>
-    <string name="car_ai_server">Your own AI server</string>
-    <string name="car_ai_server_note">Answers questions and works out commands Graphene Auto doesn\'t know, on a server you run, such as Ollama.</string>
-    <string name="server_off">Off</string>
-    <string name="server_address">Address</string>
-    <string name="server_model">Model (optional)</string>
-    <string name="server_key">API key (optional)</string>
-    <string name="server_clear">Turn off</string>
-    <string name="speech_server_hint">Graphene Auto sends each phrase as a WAV file to the address\'s /v1/audio/transcriptions, the call most speech servers answer. Only https addresses work.</string>
-    <string name="ai_server_hint">Graphene Auto sends only what you said, to the address\'s /v1/chat/completions. Ollama answers it on port 11434. Only https addresses work.</string>
     <string name="app_commands_off">Turn on Commands from other apps in Graphene Auto\'s settings first.</string>
     <string name="app_commands_no_car">Graphene Auto isn\'t connected to a car.</string>
     <string name="app_commands_empty">That command was empty.</string>
@@ -1206,7 +1195,7 @@
     <string name="perm_notifications">Notifications</string>
     <string name="perm_notifications_why">Tells you about updates and shows the one that keeps a drive running.</string>
     <string name="perm_microphone">Microphone</string>
-    <string name="perm_microphone_why">Hears what you ask the car. Audio stays on your phone unless you set up your own server.</string>
+    <string name="perm_microphone_why">Hears what you ask the car.</string>
     <string name="perm_calendar">Calendar</string>
     <string name="perm_calendar_why">Shows your next event in the car.</string>
     <string name="perm_phone">Phone</string>

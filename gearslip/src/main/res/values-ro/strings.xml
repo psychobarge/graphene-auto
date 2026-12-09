@@ -890,13 +890,4 @@
     <string name="audio_shizuku">Prin Graphene Auto, cu Shizuku</string>
     <string name="audio_shizuku_sub">Toate aplicațiile sunt disponibile în mașină, inclusiv Spotify, fără a fi necesară o solicitare la fiecare călătorie. Se aude și vocea aplicației de hărți. Aplicația gratuită Shizuku trebuie să fie pornită</string>
     <string name="audio_shizuku_missing">Instalează aplicația gratuită Shizuku și pornește-o mai întâi. Până atunci, Graphene Auto îți va solicita să partajezi ecranul, ca de obicei.</string>
-    <string name="car_speech_server">Propriul tău server de vorbire</string>
-    <string name="car_speech_server_note">Recunoaște vocea ta pe un server pe care îl administrezi, cum ar fi whisper.cpp sau faster-whisper, astfel încât telefonul să nu încarce niciun model vocal.</string>
-    <string name="car_ai_server">Propriul tău server de IA</string>
-    <string name="car_ai_server_note">Răspunde la întrebări și procesează comenzile pe care Graphene Auto nu le cunoaște, pe un server pe care îl administrezi tu, cum ar fi Ollama.</string>
-    <string name="server_off">Oprit</string>
-    <string name="server_address">Adresă</string>
-    <string name="server_model">Model (opțional)</string>
-    <string name="server_key">Cheie API (opțional)</string>
-    <string name="server_clear">Oprește</string>
 </resources>

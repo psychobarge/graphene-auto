@@ -97,8 +97,8 @@ object CarServices {
         // Only the small live model, so the first command still starts at once. The big one that
         // rereads each phrase took hundreds of megabytes from the moment the car connected, on
         // drives where nobody spoke; it loads when the driver first does. Nothing at all when
-        // listening goes to the driver's own server or the phone's speech service.
-        if (!CarSettings.speechServer.value.on && !CarSettings.systemSpeech.value) {
+        // listening goes to the phone's speech service.
+        if (!CarSettings.systemSpeech.value) {
             app.seb3thehacker.gearslip.speech.SpeechEngine.warm(appContext, final = false)
         }
     }
