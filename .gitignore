@@ -21,6 +21,7 @@ docs-internal/
 # Internal
 *.pdf
 todo.md
+AUDIT-*.md
 logs/
 
 # For AI code
