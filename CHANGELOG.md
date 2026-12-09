@@ -3,7 +3,22 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
+## 0.3.1-alpha (unreleased)
+
+Still on Gearslip 0.4.0-alpha.
+
+### Changed
+- A message popup stays on the car screen for 10 s, and the log says what happened to each
+  notification.
+
+### Fixed
+- In cars that pipe the phone's audio, car audio is asked for before Graphene Auto steps
+  aside.
+- The last media app starts playing on its own only when a car is connected.
+
 ## 0.3.0-alpha (2026-11-24)
+
+Brings in Gearslip 0.4.0-alpha.
 
 ### Added
 - A Colours setting next to App theme: Material You colours from the wallpaper (the default),

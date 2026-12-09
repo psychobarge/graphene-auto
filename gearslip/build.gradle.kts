@@ -38,9 +38,9 @@ android {
         applicationId = "io.github.psychobarge.grapheneauto"
         minSdk = 31
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         // -PgearslipVersionName=0.1.99-test makes a build that thinks it's older, to try the updater.
-        versionName = project.findProperty("gearslipVersionName")?.toString() ?: "0.3.0-alpha"
+        versionName = project.findProperty("gearslipVersionName")?.toString() ?: "0.3.1-alpha"
         manifestPlaceholders["appLabel"] = "Graphene Auto"
     }
 
