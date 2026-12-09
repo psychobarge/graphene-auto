@@ -299,7 +299,7 @@
 
     <!-- About and support -->
     <string name="about_give_regularly">Ge varje vecka eller månad</string>
-    <string name="about_bmac_sub" formatted="false">Ge en gång eller varje månad, med kort. Buy Me a Coffee behåller 5 %</string>
+    <string name="about_bmac_sub" formatted="false">Ge en gång eller varje månad, med kort</string>
     <string name="about_give_once">Ge en gång</string>
     <string name="about_any_amount">Valfritt belopp, med kort</string>
     <string name="about_monero_sub">Öppna din plånbok eller kopiera adressen</string>
@@ -889,7 +889,7 @@
     <string name="settings_bt_address_invalid">Det är ingen Bluetooth-adress. Den ser ut som 12:34:56:78:9A:BC.</string>
     <string name="settings_bt_address_off">Inte inställd. Bara för en bil som stänger av Bluetooth när Graphene Auto ansluter.</string>
     <string name="settings_use_as_launcher">Använd som startprogram</string>
-    <string name="settings_use_as_launcher_off">För en bilstereo eller en surfplatta på instrumentbrädan. Graphene Auto bilskärm blir enhetens startskärm.</string>
+    <string name="settings_use_as_launcher_off">För en bilstereo eller en surfplatta på instrumentbrädan. Graphene Autos bilskärm blir enhetens startskärm.</string>
     <string name="settings_use_as_launcher_on">Graphene Auto kan vara enhetens startskärm. Välj den under Standardapp för startskärm.</string>
     <string name="status_no_car">Telefonen laddas, men ingen bil har svarat. Vissa kablar laddar bara; prova en som för över data.</string>
     <string name="status_no_car_graphene">Telefonen laddas, men ingen bil har svarat. Kontrollera att USB-C-portkontroll under Säkerhet och integritet tillåter data och inte står på Endast laddning.</string>
@@ -934,15 +934,15 @@
     <string name="browser_lists_never">%1$d regler, från kopian i Graphene Auto</string>
     <string name="browser_updating">Uppdaterar…</string>
     <string name="browser_update_failed">Det gick inte att uppdatera. %1$s</string>
-    <string name="browser_shared_added">Tillagd på Graphene Auto startsida</string>
+    <string name="browser_shared_added">Tillagd på Graphene Autos startsida</string>
     <string name="browser_shared_not_url">Det är ingen webbadress</string>
-    <string name="browser_share_label">Graphene Auto startsida</string>
+    <string name="browser_share_label">Graphene Autos startsida</string>
     <string name="summary_adblock_on">Annonser blockeras</string>
     <string name="summary_adblock_off">Annonser blockeras inte</string>
     <string name="car_nav_mic">Mikrofonknapp</string>
     <string name="car_nav_mic_note">Assistentens knapp i navigeringsfältet. Bilens egen röstknapp fungerar oavsett.</string>
     <string name="car_apps_add">Lägg till en app</string>
-    <string name="car_apps_add_note">För en app som bilen inte visar: musiken spelas i Graphene Auto spelare, eller så visas meddelandena under Meddelanden.</string>
+    <string name="car_apps_add_note">För en app som bilen inte visar: musiken spelas i Graphene Autos spelare, eller så visas meddelandena under Meddelanden.</string>
     <string name="car_apps_add_pick">Välj en app</string>
     <string name="car_apps_add_as">Visa %1$s som</string>
     <string name="car_apps_as_media">Musik och ljud</string>

@@ -299,7 +299,7 @@
 
     <!-- About and support -->
     <string name="about_give_regularly">Dona ogni settimana o ogni mese</string>
-    <string name="about_bmac_sub" formatted="false">Dona una volta o ogni mese, con carta. Buy Me a Coffee trattiene il 5%</string>
+    <string name="about_bmac_sub" formatted="false">Dona una volta o ogni mese, con carta</string>
     <string name="about_give_once">Dona una volta</string>
     <string name="about_any_amount">Qualsiasi importo, con carta</string>
     <string name="about_monero_sub">Apri il tuo wallet o copia l’indirizzo</string>
@@ -974,4 +974,27 @@
     <string name="cert_link_again">Scarica di nuovo</string>
     <string name="cert_link_done">Scaricato e convertito. Verrà usato dalla prossima connessione.</string>
     <string name="cert_link_failed">Impossibile usarlo. %1$s</string>
+    <string name="home_audio_usb_warning">Le indicazioni vocali delle app di mappe vengono riprodotte sul telefono, non nell\' auto. Seleziona il Bluetooth per ascoltarle in auto.</string>
+    <string name="works_with_gearslip">Funziona con Graphene Auto</string>
+    <string name="app_page_on_car">Graphene Auto lo mostra sullo schermo dell\'auto.</string>
+    <string name="app_page_get_hint">Installalo e Graphene Auto lo visualizzerà sullo schermo dell\'auto.</string>
+    <string name="app_page_open">Apri %1$s</string>
+    <string name="app_page_get">Ottieni %1$s</string>
+    <string name="app_page_github">Visualizza su Github</string>
+    <string name="choice_size_xsmall">Extra piccolo</string>
+    <string name="choice_size_small">Piccolo</string>
+    <string name="summary_shizuku_audio">Audio tramite Shizuku</string>
+    <string name="summary_cable_only">Solo via cavo</string>
+    <string name="summary_wireless_only">Solo wireless</string>
+    <string name="summary_no_link">Cablato e wireless disattivati</string>
+    <string name="summary_gearslip_off">Graphene Auto disattivato</string>
+    <string name="carset_more_on_phone">L\'app Graphene Auto sul tuo telefono ha ulteriori impostazioni, come la connessione, le app visualizzate e il browser.</string>
+    <string name="car_map_size">Dimensioni app mappe</string>
+    <string name="choice_map_size_auto">Automatico</string>
+    <string name="car_video_quality">Qualità video</string>
+    <string name="car_video_quality_note">La modalità Light è più adatta a un telefono che si surriscalda o che chiude le app. Si attiva alla prossima connessione.</string>
+    <string name="choice_video_light">Light (720p)</string>
+    <string name="choice_video_standard">Standard (fino a 1080p)</string>
+    <string name="choice_video_high">Alta (massima, 60 fps)</string>
+    <string name="car_touch_scale">Touch</string>
 </resources>

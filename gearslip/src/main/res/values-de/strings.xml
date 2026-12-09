@@ -594,7 +594,7 @@
     <string name="update_version_ready">Version %1$s kann installiert werden</string>
     <string name="update_dialog_status">Version %1$s. %2$s.</string>
     <string name="about_give_regularly">Wöchentlich oder monatlich spenden</string>
-    <string name="about_bmac_sub" formatted="false">Einmalig oder monatlich per Karte spenden. Buy Me a Coffee behält 5 Prozent ein</string>
+    <string name="about_bmac_sub" formatted="false">Einmalig oder monatlich per Karte spenden</string>
     <string name="about_give_once">Einmalig spenden</string>
     <string name="about_any_amount">Beliebiger Betrag per Karte</string>
     <string name="about_monero_sub">Wallet öffnen oder Adresse kopieren</string>
@@ -751,7 +751,7 @@
     <string name="help_usb_data_detail">GrapheneOS kann die Datenübertragung am USB-Anschluss blockieren. Ist die USB-C-Anschlusssteuerung auf „Nur laden“ eingestellt, erkennt das Auto das Smartphone auch mit einem Datenkabel nicht. Erlaube die Datenübertragung.</string>
     <string name="launcher_in_car">Dieses Gerät ist mit einem Auto verbunden. Graphene Auto wird daher auf dem Autodisplay angezeigt.</string>
     <string name="launcher_open_gearslip">Graphene Auto öffnen</string>
-    <string name="nav_arrival">Unter der Ankunftszeit in der Reisezeile: „16:30 Uhr / Ankunft“</string>
+    <string name="nav_arrival">Ankunft</string>
     <string name="nav_lane_any">Beliebige Fahrspur</string>
     <string name="nav_lane_from_left">Fahre auf der %1$d Spur von links</string>
     <string name="nav_lane_from_right">Fahre auf der %1$d Spur von rechts</string>
@@ -765,7 +765,7 @@
         <item quantity="one">Fahren Sie auf der rechten Spur</item>
         <item quantity="other">Verwenden Sie die rechten %d Fahrspuren</item>
     </plurals>
-    <string name="nav_to_go">zum Mitnehmen</string>
+    <string name="nav_to_go">verbleibend</string>
     <string name="settings_bt_address">Bluetooth-Adresse des Smartphones</string>
     <string name="settings_bt_address_hint">Kopiere die Adresse aus den Android-Einstellungen unter „Über das Telefon“. Graphene Auto übermittelt sie ans Auto, damit es erkennt, dass das per Kabel verbundene Smartphone mit dem gekoppelten identisch ist.</string>
     <string name="settings_bt_address_invalid">Das ist keine Bluetooth-Adresse. Das Format sieht etwa so aus: 12:34:56:78:9A:BC.</string>

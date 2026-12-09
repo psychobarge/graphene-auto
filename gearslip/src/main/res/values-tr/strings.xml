@@ -299,7 +299,7 @@
 
     <!-- About and support -->
     <string name="about_give_regularly">Haftalık veya aylık bağış yapın</string>
-    <string name="about_bmac_sub" formatted="false">Kartla bir kez veya aylık bağış yapın. Buy Me a Coffee %5 alır</string>
+    <string name="about_bmac_sub" formatted="false">Kartla bir kez veya aylık bağış yapın</string>
     <string name="about_give_once">Bir kez bağış yap</string>
     <string name="about_any_amount">Herhangi bir tutar, kartla</string>
     <string name="about_monero_sub">Cüzdanınızı açın veya adresi kopyalayın</string>
