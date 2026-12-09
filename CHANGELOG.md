@@ -3,7 +3,7 @@
 Graphene Auto's own versions, newest first. Like Gearslip, it is alpha software. Its version
 numbers are its own, not Gearslip's; each release says which Gearslip release it brings in.
 
-## 0.3.1-alpha (unreleased)
+## 0.3.1-alpha (2026-12-09)
 
 Still on Gearslip 0.4.0-alpha.
 
