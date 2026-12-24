@@ -128,8 +128,14 @@
     </intent>
 </queries>
 
+<!--
+      memtagMode: hardware memory tagging for the native code (sherpa-onnx, MapLibre). "async"
+      still catches memory errors, a little after the faulting access, and costs less than
+      "sync". Phones without tagging ignore it.
+    -->
 <application
         android:allowBackup="false"
+        android:memtagMode="async"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="${appLabel}"
