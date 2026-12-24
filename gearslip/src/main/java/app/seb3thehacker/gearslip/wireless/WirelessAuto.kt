@@ -115,6 +115,15 @@ object WirelessAuto {
     private fun isCompanion(manager: CompanionDeviceManager, address: String): Boolean =
         runCatching { manager.associations.any { it.equals(address, ignoreCase = true) } }.getOrDefault(false)
 
+    /**
+     * Whether [address] is a car the driver approved as Graphene Auto's companion. The activity is
+     * exported, so any app can send it [ACTION_CAR_NEARBY] naming any Bluetooth device.
+     */
+    fun isApprovedCar(context: Context, address: String): Boolean {
+        val manager = context.getSystemService(CompanionDeviceManager::class.java) ?: return false
+        return isCompanion(manager, address)
+    }
+
     /** From [CarPresenceService]: the car is here, so bring Graphene Auto up to connect to it. */
     fun carAppeared(context: Context, address: String) {
         log.i("auto-connect: a car Graphene Auto knows connected over Bluetooth")
