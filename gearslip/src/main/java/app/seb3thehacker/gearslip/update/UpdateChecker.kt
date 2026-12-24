@@ -510,7 +510,7 @@ object UpdateChecker {
     }
 
     /**
-     * Only Gearslip's own releases: the address has to be on GitHub, under twinksoftware, over
+     * Only Graphene Auto's own releases: the address has to be on GitHub, under psychobarge, over
      * HTTPS, and GitHub has to say what the file's SHA-256 is, so a damaged or swapped file never
      * reaches the installer.
      */
@@ -560,7 +560,7 @@ object UpdateChecker {
     }
 
     /**
-     * The update must be signed with the same key as the Gearslip that's installed. Android
+     * The update must be signed with the same key as the Graphene Auto that's installed. Android
      * refuses a different key anyway, but only after the driver has been through its screens;
      * this stops it first, with a plain reason.
      */
