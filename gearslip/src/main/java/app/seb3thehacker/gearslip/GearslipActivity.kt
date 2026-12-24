@@ -373,6 +373,10 @@ class GearslipActivity : ComponentActivity(), Projection {
             GearslipLog.i("auto-connect: Graphene Auto is switched off - not connecting")
             return
         }
+        if (!app.seb3thehacker.gearslip.wireless.WirelessAuto.isApprovedCar(this, address)) {
+            GearslipLog.w("auto-connect: that device isn't an approved car - ignored")
+            return
+        }
         if (descriptor != null) {
             GearslipLog.i("auto-connect: the car is on USB already - staying on USB")
             return
